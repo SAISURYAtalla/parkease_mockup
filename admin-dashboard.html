@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ParkEase — Admin Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --ink:#080A0B;--panel:#10151A;--panel-2:#161D23;--line:rgba(255,255,255,.08);
+    --line-strong:rgba(255,255,255,.16);--text:#EAEFF2;--muted:#8B98A1;--muted-2:#566069;
+    --amber:#FFC857;--go:#4ADE80;--red:#FF6B6B;--blue:#5BC8FF;--violet:#B79CFF;
+    --display:"Bricolage Grotesque",serif;--body:"Hanken Grotesk",sans-serif;--mono:"Space Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--ink);color:var(--text);font-family:var(--body);font-size:14px;min-height:100vh;display:flex}
+
+  /* sidebar */
+  .side{width:230px;flex-shrink:0;border-right:1px solid var(--line);padding:22px 18px;display:flex;flex-direction:column;gap:6px;
+    background:linear-gradient(180deg,#0c1013,#080a0b);position:sticky;top:0;height:100vh}
+  .side .brand{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;margin-bottom:8px;padding:0 8px}
+  .side .brand span{color:var(--amber)}
+  .side .grp{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--muted-2);text-transform:uppercase;margin:16px 8px 6px}
+  .side a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:13.5px}
+  .side a .ic{width:18px;text-align:center}
+  .side a.on{background:rgba(255,200,87,.10);color:var(--amber)}
+  .side a:hover:not(.on){background:rgba(255,255,255,.04);color:var(--text)}
+  .side .foot{margin-top:auto;padding:12px;border:1px solid var(--line);border-radius:12px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .side .foot b{color:var(--go)}
+  .side .back{font-family:var(--mono);font-size:11px;color:var(--muted-2);padding:8px;text-decoration:none}
+
+  /* main */
+  .main{flex:1;min-width:0;padding:24px 30px 60px}
+  .topbar{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px;flex-wrap:wrap;gap:14px}
+  .topbar h1{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.02em}
+  .topbar .sub{color:var(--muted);font-size:13px;margin-top:4px}
+  .topbar .site{display:flex;gap:10px;align-items:center}
+  .sel{font-family:var(--mono);font-size:13px;background:var(--panel);border:1px solid var(--line-strong);border-radius:10px;padding:9px 14px;color:var(--text)}
+  .live{font-family:var(--mono);font-size:12px;color:var(--go);border:1px solid rgba(74,222,128,.3);border-radius:30px;padding:8px 14px}
+
+  /* kpi */
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px}
+  .kpi{border:1px solid var(--line);border-radius:14px;padding:16px;background:linear-gradient(180deg,rgba(255,255,255,.025),transparent)}
+  .kpi .k{font-family:var(--mono);font-size:10.5px;letter-spacing:1.5px;color:var(--muted-2);text-transform:uppercase}
+  .kpi .v{font-family:var(--display);font-weight:800;font-size:34px;line-height:1.1;margin-top:8px}
+  .kpi .d{font-size:11.5px;color:var(--muted);margin-top:4px;font-family:var(--mono)}
+  .kpi .up{color:var(--go)}.kpi .down{color:var(--red)}
+  .kpi.alert .v{color:var(--red)}
+
+  .grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+  .panel{border:1px solid var(--line);border-radius:16px;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,.02),transparent)}
+  .panel .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+  .panel .ph h2{font-family:var(--display);font-weight:700;font-size:16px}
+  .panel .ph .tag{font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--muted-2)}
+
+  /* floor bars */
+  .frow{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+  .frow .fl{font-family:var(--mono);font-size:12px;width:54px;color:var(--muted)}
+  .frow .track{flex:1;height:22px;border-radius:6px;background:rgba(255,255,255,.05);overflow:hidden;position:relative}
+  .frow .track i{display:block;height:100%;border-radius:6px}
+  .frow .pc{font-family:var(--mono);font-size:12px;width:42px;text-align:right}
+
+  /* zone heatmap */
+  .zsel{display:flex;gap:6px;margin-bottom:14px}
+  .zsel button{font-family:var(--mono);font-size:11px;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 10px;cursor:pointer}
+  .zsel button.on{border-color:var(--amber);color:var(--amber);background:rgba(255,200,87,.08)}
+  .heat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .zt{border-radius:12px;border:1px solid var(--line);padding:16px 12px;text-align:center;font-family:var(--mono)}
+  .zt .zn{font-size:20px;font-weight:700;color:var(--text)}
+  .zt .zp{font-size:11px;color:var(--muted);margin-top:4px}
+  .zt.l1{background:rgba(74,222,128,.10);border-color:rgba(74,222,128,.3)}
+  .zt.l2{background:rgba(255,200,87,.10);border-color:rgba(255,200,87,.3)}
+  .zt.l3{background:rgba(255,107,107,.12);border-color:rgba(255,107,107,.4)}
+  .zt.l3 .zn{color:var(--red)}
+
+  /* chart */
+  .chart{width:100%;height:170px}
+  .axis{font-family:var(--mono);font-size:10px;fill:var(--muted-2)}
+  .clegend{display:flex;gap:16px;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:8px}
+  .clegend i{width:10px;height:3px;display:inline-block;margin-right:6px;vertical-align:middle}
+
+  /* class mix donut */
+  .donut-wrap{display:flex;align-items:center;gap:20px}
+  .donut{width:130px;height:130px;border-radius:50%;flex-shrink:0;
+    background:conic-gradient(var(--amber) 0 46%,var(--blue) 46% 70%,var(--violet) 70% 88%,var(--go) 88% 100%);
+    display:flex;align-items:center;justify-content:center}
+  .donut .hole{width:84px;height:84px;border-radius:50%;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--mono)}
+  .donut .hole b{font-size:20px}.donut .hole span{font-size:9px;color:var(--muted)}
+  .legend2{flex:1}
+  .legend2 .l{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13px}
+  .legend2 .l i{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:9px}
+  .legend2 .l b{font-family:var(--mono)}
+
+  /* health */
+  .hgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hcell{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .hcell .t{font-size:12px;color:var(--muted)}
+  .hcell .b{font-family:var(--display);font-weight:700;font-size:20px;margin-top:4px}
+  .hcell .b small{font-size:12px;color:var(--muted-2);font-family:var(--mono);font-weight:400}
+  .ok{color:var(--go)}.warn{color:var(--amber)}
+
+  /* alerts */
+  .alerts{display:flex;flex-direction:column;gap:9px}
+  .al{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:10px}
+  .al .dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex-shrink:0}
+  .al.r .dot{background:var(--red);box-shadow:0 0 8px var(--red)}
+  .al.a .dot{background:var(--amber)}
+  .al.g .dot{background:var(--go)}
+  .al .x b{font-size:13px}.al .x span{display:block;color:var(--muted);font-size:11.5px;font-family:var(--mono);margin-top:2px}
+  .al .time{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--muted-2);white-space:nowrap}
+
+  .span2{grid-column:1 / -1}
+  @media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.side{display:none}}
+</style>
+</head>
+<body>
+  <aside class="side">
+    <div class="brand">PARK<span>EASE</span></div>
+    <div class="grp">Monitor</div>
+    <a class="on"><span class="ic">▦</span> Live Overview</a>
+    <a><span class="ic">▤</span> Floors &amp; Zones</a>
+    <a><span class="ic">↻</span> Throughput</a>
+    <a><span class="ic">⚡</span> EV Charging</a>
+    <a class="grp" style="display:block">Manage</a>
+    <a><span class="ic">◉</span> Sensors &amp; Edge</a>
+    <a><span class="ic">!</span> Alerts</a>
+    <a><span class="ic">⤓</span> Reports</a>
+    <a><span class="ic">⚙</span> Settings</a>
+    <div class="foot">EDGE GATEWAY<br/><b>● ONLINE</b> · synced 12s ago<br/>Cloud: analytics only</div>
+    <a class="back" href="./index.html">← all mockups</a>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Live Overview</h1>
+        <div class="sub">Mon, 9 Jun · morning office peak in progress</div>
+      </div>
+      <div class="site">
+        <span class="sel">SAS iTower · Hyderabad ▾</span>
+        <span class="live">● LIVE · edge</span>
+      </div>
+    </div>
+
+    <!-- KPIs -->
+    <div class="kpis">
+      <div class="kpi"><div class="k">Occupancy</div><div class="v">53%</div><div class="d up">▲ filling · 1,418 / 2,680</div></div>
+      <div class="kpi"><div class="k">Vehicles in (today)</div><div class="v">1,962</div><div class="d up">▲ 8% vs avg</div></div>
+      <div class="kpi"><div class="k">Peak today</div><div class="v">71%</div><div class="d">at 09:48 · B1</div></div>
+      <div class="kpi"><div class="k">Avg dwell</div><div class="v">6.4h</div><div class="d">office-weighted</div></div>
+      <div class="kpi alert"><div class="k">Open alerts</div><div class="v">2</div><div class="d down">1 sensor · 1 floor near full</div></div>
+    </div>
+
+    <div class="grid">
+      <!-- floor occupancy -->
+      <div class="panel">
+        <div class="ph"><h2>Occupancy by floor</h2><span class="tag">6 BASEMENT LEVELS · LIVE</span></div>
+        <div class="frow"><div class="fl">B1</div><div class="track"><i style="width:84%;background:linear-gradient(90deg,#F4A93C,var(--red))"></i></div><div class="pc" style="color:var(--red)">84%</div></div>
+        <div class="frow"><div class="fl">B2</div><div class="track"><i style="width:41%;background:var(--go)"></i></div><div class="pc" style="color:var(--go)">41%</div></div>
+        <div class="frow"><div class="fl">B3</div><div class="track"><i style="width:33%;background:var(--go)"></i></div><div class="pc" style="color:var(--go)">33%</div></div>
+        <div class="frow"><div class="fl">B4</div><div class="track"><i style="width:58%;background:var(--amber)"></i></div><div class="pc" style="color:var(--amber)">58%</div></div>
+        <div class="frow"><div class="fl">B5 · EV</div><div class="track"><i style="width:67%;background:var(--amber)"></i></div><div class="pc" style="color:var(--amber)">67%</div></div>
+        <div class="frow"><div class="fl">B6</div><div class="track"><i style="width:19%;background:var(--go)"></i></div><div class="pc" style="color:var(--go)">19%</div></div>
+      </div>
+
+      <!-- zone heatmap -->
+      <div class="panel">
+        <div class="ph"><h2>Zone status</h2><span class="tag">FLOOR B2</span></div>
+        <div class="zsel"><button>B1</button><button class="on">B2</button><button>B3</button><button>B4</button><button>B5</button><button>B6</button></div>
+        <div class="heat">
+          <div class="zt l2"><div class="zn">A</div><div class="zp">71% · filling</div></div>
+          <div class="zt l1"><div class="zn">B</div><div class="zp">38% · open</div></div>
+          <div class="zt l1"><div class="zn">C</div><div class="zp">44% · open</div></div>
+          <div class="zt l1"><div class="zn">D</div><div class="zp">22% · open</div></div>
+          <div class="zt l3"><div class="zn">E</div><div class="zp">FULL · closed</div></div>
+          <div class="zt l1"><div class="zn">F</div><div class="zp">15% · open</div></div>
+        </div>
+      </div>
+
+      <!-- throughput chart -->
+      <div class="panel span2">
+        <div class="ph"><h2>Throughput &amp; occupancy — today</h2><span class="tag">MIXED-USE · OFFICE + RETAIL PEAKS</span></div>
+        <svg class="chart" viewBox="0 0 720 170" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFC857" stop-opacity=".35"/><stop offset="1" stop-color="#FFC857" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- grid -->
+          <g stroke="rgba(255,255,255,.06)">
+            <line x1="0" y1="40" x2="720" y2="40"/><line x1="0" y1="80" x2="720" y2="80"/><line x1="0" y1="120" x2="720" y2="120"/>
+          </g>
+          <!-- occupancy area: morning office peak ~9-10, dip midday, evening retail peak ~19 -->
+          <path d="M0,150 L60,140 L120,70 L180,52 L240,68 L300,90 L360,96 L420,84 L480,70 L540,46 L600,40 L660,72 L720,120 L720,170 L0,170 Z" fill="url(#g1)"/>
+          <path d="M0,150 L60,140 L120,70 L180,52 L240,68 L300,90 L360,96 L420,84 L480,70 L540,46 L600,40 L660,72 L720,120" fill="none" stroke="#FFC857" stroke-width="2.5"/>
+          <!-- now marker -->
+          <line x1="180" y1="20" x2="180" y2="160" stroke="#4ADE80" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <circle cx="180" cy="52" r="4.5" fill="#4ADE80"/>
+          <text x="186" y="32" class="axis" fill="#4ADE80">NOW · 09:24</text>
+          <text x="0" y="167" class="axis">6a</text><text x="160" y="167" class="axis">9a</text>
+          <text x="330" y="167" class="axis">1p</text><text x="520" y="167" class="axis">6p</text><text x="690" y="167" class="axis">10p</text>
+        </svg>
+        <div class="clegend"><span><i style="background:#FFC857"></i>Occupancy %</span><span><i style="background:#4ADE80"></i>Current time</span><span style="color:var(--muted-2)">Twin peaks = offices (AM) + mall/multiplex (PM)</span></div>
+      </div>
+
+      <!-- user class mix -->
+      <div class="panel">
+        <div class="ph"><h2>User-class mix</h2><span class="tag">VEHICLES IN NOW</span></div>
+        <div class="donut-wrap">
+          <div class="donut"><div class="hole"><b>1,418</b><span>IN LOT</span></div></div>
+          <div class="legend2">
+            <div class="l"><span><i style="background:var(--amber)"></i>Office tenants</span><b>46%</b></div>
+            <div class="l"><span><i style="background:var(--blue)"></i>Mall visitors</span><b>24%</b></div>
+            <div class="l"><span><i style="background:var(--violet)"></i>Multiplex</span><b>18%</b></div>
+            <div class="l"><span><i style="background:var(--go)"></i>Hotel / VIP</span><b>12%</b></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- sensor health -->
+      <div class="panel">
+        <div class="ph"><h2>Sensors &amp; edge health</h2><span class="tag">PERCEPTION LAYER</span></div>
+        <div class="hgrid">
+          <div class="hcell"><div class="t">CV cameras</div><div class="b ok">38<small> / 39 online</small></div></div>
+          <div class="hcell"><div class="t">mmWave radar (blind spots)</div><div class="b ok">52<small> / 52 online</small></div></div>
+          <div class="hcell"><div class="t">Zone coverage</div><div class="b ok">99.1%<small></small></div></div>
+          <div class="hcell"><div class="t">Edge gateway</div><div class="b ok">●<small> 6 nodes up</small></div></div>
+        </div>
+      </div>
+
+      <!-- alerts -->
+      <div class="panel span2">
+        <div class="ph"><h2>Alerts &amp; incidents</h2><span class="tag">REAL-TIME</span></div>
+        <div class="alerts">
+          <div class="al r"><span class="dot"></span><div class="x"><b>B1 approaching full (84%)</b><span>Allocations auto-diverting to B2 / B3 · no action needed</span></div><span class="time">2 min ago</span></div>
+          <div class="al a"><span class="dot"></span><div class="x"><b>Camera CAM-B4-07 offline</b><span>Zone D on B4 falling back to mmWave radar · coverage maintained</span></div><span class="time">14 min ago</span></div>
+          <div class="al g"><span class="dot"></span><div class="x"><b>Morning peak handled — 0 gate queue events</b><span>Avg gate decision 0.4s · 612 vehicles since 08:00</span></div><span class="time">31 min ago</span></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ParkEase — Design Mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root{--ink:#0A0C0D;--text:#EAEFF2;--muted:#8B98A1;--muted-2:#566069;--amber:#FFC857;--go:#4ADE80;--line:rgba(255,255,255,.10);
+    --display:"Bricolage Grotesque",serif;--body:"Hanken Grotesk",sans-serif;--mono:"Space Mono",monospace;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--ink);color:var(--text);font-family:var(--body);min-height:100vh;padding:70px 7vw;
+    background-image:radial-gradient(1100px 600px at 85% -5%,rgba(255,200,87,.08),transparent 60%);}
+  .eye{font-family:var(--mono);font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--amber);display:flex;gap:12px;align-items:center}
+  .eye::before{content:"";width:30px;height:1px;background:var(--amber)}
+  h1{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:-.02em;margin:16px 0 10px}
+  .lead{color:var(--muted);max-width:62ch}
+  .nav{margin-top:18px;font-family:var(--mono);font-size:12px}
+  .nav a{color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:7px 13px;border-radius:30px}
+  .nav a:hover{border-color:var(--amber);color:var(--amber)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+  a.card{border:1px solid var(--line);border-radius:18px;padding:26px;text-decoration:none;color:var(--text);transition:.3s;
+    background:linear-gradient(180deg,rgba(255,255,255,.025),transparent);display:block}
+  a.card:hover{border-color:var(--amber);transform:translateY(-4px);background:linear-gradient(180deg,rgba(255,200,87,.06),transparent)}
+  a.card .n{font-family:var(--mono);color:var(--amber);font-size:13px;letter-spacing:2px}
+  a.card h2{font-family:var(--display);font-weight:700;font-size:1.4rem;margin:14px 0 8px}
+  a.card p{color:var(--muted);font-size:14px}
+  .prev{height:140px;border-radius:12px;margin-bottom:18px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--mono);overflow:hidden;position:relative}
+  .prev.app{background:radial-gradient(120% 120% at 50% 0,rgba(255,200,87,.12),transparent 60%),#0b0e10}
+  .prev.app b{font-size:40px;color:var(--amber);text-shadow:0 0 18px rgba(255,200,87,.5)}
+  .prev.disp{background:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 3px,transparent 3px 6px),#070809;color:var(--amber);font-size:34px;font-weight:700}
+  .prev.dash{background:#10151a;gap:6px;padding:0 18px}
+  .prev.dash i{display:block;width:30px;border-radius:4px}
+  @media(max-width:900px){.cards{grid-template-columns:1fr}}
+  .foot{margin-top:40px;font-family:var(--mono);font-size:11px;color:var(--muted-2)}
+</style>
+</head>
+<body>
+  <div class="eye">ParkEase · Design Mockups</div>
+  <h1>Three surfaces, one design language</h1>
+  <p class="lead">High-fidelity HTML mockups in the deck's basement-industrial aesthetic. Self-contained and portable — these become the editable Figma frames next.</p>
+  <div class="nav"><a href="../index.html">← Investor deck</a></div>
+
+  <div class="cards">
+    <a class="card" href="./user-app.html">
+      <div class="prev app"><b>B2·C</b></div>
+      <div class="n">01 · MOBILE</div>
+      <h2>User application</h2>
+      <p>Assignment, offline zone map, EV charging section, history. The optional driver-facing app.</p>
+    </a>
+    <a class="card" href="./entrance-display.html">
+      <div class="prev disp">B2 / C ↘</div>
+      <div class="n">02 · KIOSK</div>
+      <h2>Entrance display</h2>
+      <p>The big public board: plate → floor &amp; zone, directional arrow, live per-floor availability.</p>
+    </a>
+    <a class="card" href="./admin-dashboard.html">
+      <div class="prev dash">
+        <i style="height:70px;background:var(--go)"></i><i style="height:40px;background:var(--amber)"></i>
+        <i style="height:90px;background:var(--go)"></i><i style="height:55px;background:#FF6B6B"></i>
+        <i style="height:30px;background:var(--go)"></i>
+      </div>
+      <div class="n">03 · WEB</div>
+      <h2>Admin dashboard</h2>
+      <p>Monitor everything: occupancy by floor, zone heatmap, throughput, user-class mix, sensor health, alerts.</p>
+    </a>
+  </div>
+  <div class="foot">Next step → push these into Figma as editable frames (needs Figma desktop open + signed in).</div>
+</body>
+</html>
